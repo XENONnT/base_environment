@@ -71,7 +71,7 @@ case "$1" in
     echo " ... alea-inference tests"
     alea_inference_version=`python -c "import alea; print(alea.__version__)" | tail -n 1`
     echo "Testing $alea_inference_version"
-    git clone --single-branch --branch v$alea_inference_version https://github.com/XENONnT/alea ./alea
+    env -u LD_LIBRARY_PATH git clone --single-branch --branch v$alea_inference_version https://github.com/XENONnT/alea ./alea
     pytest -v alea || { echo 'alea tests failed' ; exit 1; }
     rm -r alea
   ;;
