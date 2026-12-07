@@ -20,7 +20,7 @@ case "$1" in
   strax )
     echo " ... strax tests"
     strax_version=`python -c "import strax; print(strax.__version__)"`
-    git clone --single-branch --branch v$strax_version https://github.com/AxFoundation/strax.git
+    env -u LD_LIBRARY_PATH git clone --single-branch --branch v$strax_version https://github.com/AxFoundation/strax.git
     pytest -v strax || { echo 'strax tests failed' ; exit 1; }
     rm -r strax
   ;;
@@ -28,7 +28,7 @@ case "$1" in
   straxen )
     echo " ... straxen tests"
     straxen_version=`python -c "import straxen; print(straxen.__version__)"`
-    git clone --single-branch --branch "v$straxen_version" https://github.com/XENONnT/straxen.git || { echo 'straxen clone failed' ; exit 1; }
+    env -u LD_LIBRARY_PATH git clone --single-branch --branch "v$straxen_version" https://github.com/XENONnT/straxen.git || { echo 'straxen clone failed' ; exit 1; }
     # Make sure all new numba code is cached to one directory
     mkdir $HOME/numba_cache
     export NUMBA_CACHE_DIR=$HOME/numba_cache/
@@ -62,7 +62,7 @@ case "$1" in
     echo " ... appletree tests"
     appletree_version=`python -c "import appletree; print(appletree.__version__)" | tail -n 1`
     echo "Testing $appletree_version"
-    git clone --single-branch --branch v$appletree_version https://github.com/XENONnT/appletree ./appletree
+    env -u LD_LIBRARY_PATH git clone --single-branch --branch v$appletree_version https://github.com/XENONnT/appletree ./appletree
     pytest -v appletree || { echo 'appletree tests failed' ; exit 1; }
     rm -r appletree
   ;;
@@ -80,7 +80,7 @@ case "$1" in
     echo " ... xedocs tests"
     xedocs_version=`python -c "import xedocs; print(xedocs.__version__)"`
     echo "Testing $xedocs_version"
-    git clone --single-branch --branch v$xedocs_version https://github.com/XENONnT/xedocs ./xedocs
+    env -u LD_LIBRARY_PATH git clone --single-branch --branch v$xedocs_version https://github.com/XENONnT/xedocs ./xedocs
     pytest xedocs || { echo 'xedocs tests failed' ; exit 1; }
     rm -r xedocs
   ;;
